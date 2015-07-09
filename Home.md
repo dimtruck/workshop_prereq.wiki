@@ -49,52 +49,27 @@ pip install -r ansible-requirements.txt
 
 ### Vagrant 
 
-1. Create raxpub file in the ansible directory with your credentials in the following format:
-
-    ````
-    [rackspace_cloud]
-    username = my_username
-    api_key = 01234567890abcdef 
-    ````
+1. If you decide to go down the cloud server route, you'll have to create raxpub file in the ansible directory with your credentials in the following format:
+````
+[rackspace_cloud]
+username = my_username
+api_key = 01234567890abcdef 
+````
 
 2. Spin up vagrant
 ```
 vagrant up
 ```
 
+3. The end result will print out 3 IPs: Jenkins load balancer ip, Gerrit load balancer ip, and Sonar load balancer ip.
+
 ## Repositories
 
 Fork the following repositories:
 
-* https://github.com/Rax-io-CI-CD/raxio-cd-demo
-* https://github.com/Rax-io-CI-CD/raxio_deployment
-* https://github.com/Rax-io-CI-CD/Rax-io-build
-
-## Spin up Vagrant
-
-4. Set up Rackspace cloud account (if you're coming to RAX.IO, the nodes we will create will not go over your allotted budget) (https://cart.rackspace.com/cloud/)
-5. Clone this repository.
-6. Set up the Jenkins jobs data with your GitHub username using the following commands:
-
-    ````
-     cd raxio_prereqs/src/autocreator/jobs/raxio_jobs_data
-     sed -i '' -e 's/dimtruck/<your GitHub username>/g' *.yml
-    ````
-
-7. Create raxpub file in the raxio_prereqs/src directory with your credentials in the following format:
-
-    ````
-    [rackspace_cloud]
-    username = my_username
-    api_key = 01234567890abcdef 
-    ````
-
-8. Run `vagrant up`
-
-### Set up public proxy for Jenkins and github
-
-1. Download and install ngrok. https://ngrok.com/download
-2. Run it and point to localhost:8000 (The port mapping on host machine): ./ngrok localhost:8000
+* https://github.com/dimtruck/workshop_demo
+* https://github.com/dimtruck/workshop_deployment
+* https://github.com/dimtruck/workshop_build
 
 ### Set up Jenkins private key
 
@@ -110,43 +85,22 @@ Fork the following repositories:
        StrictHostKeyChecking no
        UserKnownHostsFile=/dev/null
 
-    Host raxio2015-gerrit.dimitryushakov.com
-      HostName raxio2015-gerrit.dimitryushakov.com
+    Host <GERRIT IP>
+      HostName <GERRIT IP>
       User git
       IdentityFile /var/lib/jenkins/.ssh/id_rsa
       StrictHostKeyChecking no
       UserKnownHostsFile=/dev/null
-
-    # you need bastion if on vpn
-    Host bastion
-      Hostname cbast.dfw1.rackspace.com
-      ProxyCommand none
-      User <SSO>
-      IdentityFile /var/lib/jenkins/.ssh/<SSO RSA>
-      ControlMaster auto
-      ForwardAgent yes
-      ControlPath ~/.ssh/master-%r@%h:%p
-
-    # you need bastion if on vpn
-    Host !bastion !github.com !raxio2015-gerrit.dimitryushakov.com *
-      CheckHostIP no
-      ProxyCommand ssh -q -W %h:%p <SSO>@bastion
-      ForwardAgent no
-      GSSAPIAuthentication no
-      VerifyHostKeyDNS no
-      HashKnownHosts no
-      TCPKeepAlive yes
-      ServerAliveInterval 300
     ````
 5. Copy your public key (it's in `/var/lib/jenkins/.ssh/id_rsa.pub`) for the next step.
 
 
 ### Set up Gerrit with your public key
 
-1. Navigate to http://raxio2015-gerrit.dimitryushakov.com and create a new user
+1. Navigate to http://<GERRIT IP> and create a new user
 2. Register your email address, a unique user name, and copy your ssh key you generated for Jenkins user.
 ![](https://github.com/Rax-io-CI-CD/raxio_prereqs/blob/master/images/gerrit_image.png)
-3. Register your project with raxio-cd-demo project
+3. Register your project with workshop_demo project
 
 ### Install git-review
 
@@ -155,7 +109,7 @@ Fork the following repositories:
 ### Update "OpenStack" deploy key
 
 1. Add your public key to your forked repository. This is under Settings -> Deploy Keys on the right side of your repository.
-2. Add your <ngrok url>/ghprbhook/ to Webhooks with set individual events to Pull Requests and Issue Comments 
+2. Add your <JENKINS IP>/ghprbhook/ to Webhooks with set individual events to Pull Requests and Issue Comments 
 
 ### Update deployments repository
 
