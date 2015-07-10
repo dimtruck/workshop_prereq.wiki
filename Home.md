@@ -81,6 +81,38 @@ export RAX_CREDS_FILE=ansible/.raxpub
 ansible-playbook ansible/cloudserver.yml --inventory ansible/inventory/cloudserver
 ```
 
+Your output should be something like this:
+
+```
+    "msg": "ssh root@23.253.226.217 with password abcdefg"
+}
+
+TASK: [jenkins_output | show Jenkins] ***************************************** 
+ok: [127.0.0.1] => {
+    "var": {
+        "jenkins_load_balancer.balancer.virtual_ips[0].address": "104.239.245.95"
+    }
+}
+
+TASK: [jenkins_output | show Sonar] ******************************************* 
+ok: [127.0.0.1] => {
+    "var": {
+        "sonar_load_balancer.balancer.virtual_ips[0].address": "104.130.254.66"
+    }
+}
+
+TASK: [jenkins_output | show Gerrit] ****************************************** 
+ok: [127.0.0.1] => {
+    "var": {
+        "gerrit_load_balancer.balancer.virtual_ips[0].address": "104.130.255.32"
+    }
+}
+
+PLAY RECAP ******************************************************************** 
+127.0.0.1                  : ok=15   changed=7    unreachable=0    failed=0   
+jenkins1                   : ok=40   changed=36   unreachable=0    failed=0   
+```
+
 #### Troubleshooting
 
 If you got the following error, you'll need to install sshpass on your computer:
