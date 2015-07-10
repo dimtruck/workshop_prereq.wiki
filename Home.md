@@ -15,6 +15,7 @@ For this workshop you will need:
 1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
 
 (If you want to use Vagrant instead of Cloud Servers)
+
 2. Install Virtualbox (http://download.virtualbox.org/virtualbox/4.3.22/VirtualBox-4.3.22-98236-OSX.dmg)
 3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2.dmg)
 
@@ -25,6 +26,7 @@ For this workshop you will need:
 1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
 
 (If you want to use Vagrant instead of Cloud Servers)
+
 2. Install Virtualbox (http://download.virtualbox.org/virtualbox/4.3.22/VirtualBox-4.3.22-98236-Win.exe)
 3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2.msi)
 
@@ -33,6 +35,7 @@ For this workshop you will need:
 1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
 
 (If you want to use Vagrant instead of Cloud Servers)
+
 2. Install Virtualbox (https://www.virtualbox.org/wiki/Linux_Downloads)
 3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb or https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.rpm)
 
