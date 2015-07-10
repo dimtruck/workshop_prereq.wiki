@@ -12,23 +12,29 @@ For this workshop you will need:
 
 ### Mac
 
-1. Install Virtualbox (http://download.virtualbox.org/virtualbox/4.3.22/VirtualBox-4.3.22-98236-OSX.dmg)
-2. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2.dmg)
-3. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
+1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
+
+(If you want to use Vagrant instead of Cloud Servers)
+2. Install Virtualbox (http://download.virtualbox.org/virtualbox/4.3.22/VirtualBox-4.3.22-98236-OSX.dmg)
+3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2.dmg)
 
 ### Windows
 
 **Quick note**: you may not have administrator access to install these tools.  If you aren't able to, you will have to spin up a cloud virtual machine (can be a Windows vm) and install everything there:
 
-1. Install Virtualbox (http://download.virtualbox.org/virtualbox/4.3.22/VirtualBox-4.3.22-98236-Win.exe)
-2. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2.msi)
-3. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
+1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
+
+(If you want to use Vagrant instead of Cloud Servers)
+2. Install Virtualbox (http://download.virtualbox.org/virtualbox/4.3.22/VirtualBox-4.3.22-98236-Win.exe)
+3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2.msi)
 
 ### Linux
 
-1. Install Virtualbox (https://www.virtualbox.org/wiki/Linux_Downloads)
-2. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb or https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.rpm)
-3. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
+1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
+
+(If you want to use Vagrant instead of Cloud Servers)
+2. Install Virtualbox (https://www.virtualbox.org/wiki/Linux_Downloads)
+3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb or https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.rpm)
 
 ### Ansible
 
@@ -47,21 +53,38 @@ cd workshop_prereq
 pip install -r ansible-requirements.txt
 ```
 
-### Vagrant 
-
-1. If you decide to go down the cloud server route, you'll have to create raxpub file in the ansible directory with your credentials in the following format:
+3. Create raxpub file in the ansible directory with your credentials in the following format:
 ````
 [rackspace_cloud]
 username = my_username
 api_key = 01234567890abcdef 
 ````
 
-2. Spin up vagrant
+### Install Jenkins environment
+
+```
+export ANSIBLE_FORCE_COLOR=true
+export ANSIBLE_HOST_KEY_CHECKING=false
+export ANSIBLE_SSH_ARGS='\
+-o UserKnownHostsFile=/dev/null \
+-o ControlMaster=auto \
+-o ControlPersist=60s \
+-o PubkeyAuthentication=yes'
+export RAX_CREDS_FILE=~/.arborlabs_raxpub
+
+ansible-playbook queue.yml \
+--inventory inventory/staging \
+--private-key ~/.ssh/id_jenkins_rsa \
+--extra-vars 'role=messaging' \
+--extra-vars 'environ=staging'
+```
+
+### Vagrant (optional)
+
+1. Spin up vagrant
 ```
 vagrant up
 ```
-
-3. The end result will print out 3 IPs: Jenkins load balancer ip, Gerrit load balancer ip, and Sonar load balancer ip.
 
 ## Repositories
 
