@@ -56,14 +56,14 @@ cd workshop_prereq
 pip install -r ansible-requirements.txt
 ```
 
-3. Create .raxpub file in the ansible directory with your credentials in the following format:
+3. Create `.raxpub` file in the ansible directory with your credentials in the following format:
 ````
 [rackspace_cloud]
 username = my_username
 api_key = 01234567890abcdef 
 ````
 
-4. Update ansible/group_vars/all file creds_path key to .raxpub file's path.
+4. Update ansible/group_vars/all file creds_path key to `.raxpub` file's path.
 
 
 ### Install Jenkins environment
@@ -76,7 +76,7 @@ export ANSIBLE_SSH_ARGS='\
 -o ControlMaster=auto \
 -o ControlPersist=60s \
 -o PubkeyAuthentication=yes'
-export RAX_CREDS_FILE=ansible~/.raxpub
+export RAX_CREDS_FILE=ansible/.raxpub
 
 ansible-playbook ansible/cloudserver.yml --inventory ansible/inventory/cloudserver
 ```
