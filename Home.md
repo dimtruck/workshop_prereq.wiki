@@ -63,6 +63,9 @@ username = my_username
 api_key = 01234567890abcdef 
 ````
 
+4. Update ansible/group_vars/all file creds_path key to raxpub file's path.
+
+
 ### Install Jenkins environment
 
 ```
