@@ -130,7 +130,7 @@ make
 sudo make install
 ```
 
-### Vagrant (optional)
+### Vagrant (if you would like to run locally -- not recommended)
 
 1. Spin up vagrant
 ```
