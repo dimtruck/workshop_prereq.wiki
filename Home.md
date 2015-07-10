@@ -85,6 +85,23 @@ ansible-playbook queue.yml \
 --extra-vars 'environ=staging'
 ```
 
+#### Troubleshooting
+
+If you got the following error, you'll need to install sshpass on your computer:
+```
+fatal: [jenkins1] => to use the 'ssh' connection type with passwords, you must install the sshpass program
+```
+
+```
+cd ~/Downloads
+curl -O -L http://downloads.sourceforge.net/project/sshpass/sshpass/1.05/sshpass-1.05.tar.gz
+tar xvzf sshpass-1.05.tar.gz
+cd sshpass-1.05
+./configure
+make
+sudo make install
+```
+
 ### Vagrant (optional)
 
 1. Spin up vagrant
