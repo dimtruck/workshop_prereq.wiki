@@ -70,7 +70,7 @@ api_key = 01234567890abcdef
 
 1. Create ssh key pair for this workshop (please don't forget to remove it after done or secure your workshop environment!)
 
-`cd ansible && ssh-keygen -t rsa -N "" -f workshop.key`
+`cd ansible && ssh-keygen -t rsa -N "" -f workshop.key && cd ..`
 
 2. Spin up the environment
 
