@@ -171,34 +171,10 @@ Fork the following repositories:
 * https://github.com/dimtruck/workshop_deployment
 * https://github.com/dimtruck/workshop_build
 
-### Set up Jenkins private key
-
-1. Log into vagrant `vagrant ssh`
-2. Log in as jenkins user `sudo su jenkins`
-3. Create jenkins private key `ssh-keygen -t rsa` (you don't need a password and save everything as default)
-4. Create the file /var/lib/jenkins/.ssh/config and add:
-    ````
-     Host github.com
-       HostName github.com
-       User git
-       IdentityFile /var/lib/jenkins/.ssh/id_rsa
-       StrictHostKeyChecking no
-       UserKnownHostsFile=/dev/null
-
-    Host <GERRIT IP>
-      HostName <GERRIT IP>
-      User git
-      IdentityFile /var/lib/jenkins/.ssh/id_rsa
-      StrictHostKeyChecking no
-      UserKnownHostsFile=/dev/null
-    ````
-5. Copy your public key (it's in `/var/lib/jenkins/.ssh/id_rsa.pub`) for the next step.
-
-
 ### Set up Gerrit with your public key
 
 1. Navigate to http://<GERRIT IP> and create a new user
-2. Register your email address, a unique user name, and copy your ssh key you generated for Jenkins user.
+2. Register your email address, a unique user name, and copy your public ssh key you generated earlier.
 ![](https://github.com/Rax-io-CI-CD/raxio_prereqs/blob/master/images/gerrit_image.png)
 3. Register your project with workshop_demo project
 
@@ -208,7 +184,7 @@ Fork the following repositories:
 
 ### Update "OpenStack" deploy key
 
-1. Add your public key to your forked repository. This is under Settings -> Deploy Keys on the right side of your repository.
+1. Add your ssh public key to your forked repository. This is under Settings -> Deploy Keys on the right side of your repository.
 2. Add your <JENKINS IP>/ghprbhook/ to Webhooks with set individual events to Pull Requests and Issue Comments 
 
 ### Update deployments repository
