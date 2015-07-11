@@ -173,7 +173,7 @@ Fork the following repositories:
 
 ### Set up Gerrit with your public key
 
-1. Navigate to http://<GERRIT IP> and create a new user
+1. Navigate to http://YOUR_GERRIT_IP and create a new user
 2. Register your email address, a unique user name, and copy your public ssh key you generated earlier.
 ![](https://github.com/Rax-io-CI-CD/raxio_prereqs/blob/master/images/gerrit_image.png)
 3. Register your project with workshop_demo project
