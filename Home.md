@@ -136,6 +136,26 @@ make
 sudo make install
 ```
 
+If you get the following error, it means that docker registry cannot be reached.  This happens frequently.  
+
+```
+Error pulling image (latest) from larrycai/gerrit, Get https://registry-1.docker.io/v1/images/0baf5c828bac0fb6284fd43bcb3be1626eb399491aa7801bb4618739cc3923ce/ancestry: dial tcp: lookup registry-1.docker.io on 72.3.128.241:53: no such host
+```
+
+Just run the following playbook to clean up and rerun the previous playbook again:
+
+```
+export ANSIBLE_FORCE_COLOR=true
+export ANSIBLE_HOST_KEY_CHECKING=false
+export ANSIBLE_SSH_ARGS='\
+-o UserKnownHostsFile=/dev/null \
+-o ControlMaster=auto \
+-o ControlPersist=60s \
+-o PubkeyAuthentication=yes'
+export RAX_CREDS_FILE=ansible/.raxpub
+
+ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver
+```
 ### Vagrant (if you would like to run locally -- not recommended)
 
 1. Spin up vagrant
