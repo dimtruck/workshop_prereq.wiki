@@ -68,6 +68,12 @@ api_key = 01234567890abcdef
 
 ### Install Jenkins environment
 
+1. Create ssh key pair for this workshop (please don't forget to remove it after done or secure your workshop environment!)
+
+`ssh-keygen -t rsa -N "" -f workshop.key`
+
+2. Spin up the environment
+
 ```
 export ANSIBLE_FORCE_COLOR=true
 export ANSIBLE_HOST_KEY_CHECKING=false
