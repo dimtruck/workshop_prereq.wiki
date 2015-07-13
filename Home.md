@@ -72,7 +72,7 @@ api_key = 01234567890abcdef
 
 `cd ansible && ssh-keygen -t rsa -N "" -f workshop.key && cd ..`
 
-2. Spin up the environment
+2. Spin up the environment. Note that you'll need to edit creds_path in the following command.
 
 ```
 export ANSIBLE_FORCE_COLOR=true
@@ -156,14 +156,17 @@ export RAX_CREDS_FILE=ansible/.raxpub
 
 ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
 ```
-### Vagrant (if you would like to run locally -- not recommended)
+#### Vagrant (Alternative to Rackspace VM -- not recommended)
+
+If you would rather run this workshop locally instead of using Rackspace Cloud, you can use vagrant to spin up the required services. However, this is not recommended.
 
 1. Spin up vagrant
 ```
 vagrant up
 ```
 
-## Repositories
+## Gerrit and Jenkins Setup
+### Repositories
 
 Fork the following repositories:
 
