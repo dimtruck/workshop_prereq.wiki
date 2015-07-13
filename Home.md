@@ -142,7 +142,7 @@ If you get the following error, it means that docker registry cannot be reached.
 Error pulling image (latest) from larrycai/gerrit, Get https://registry-1.docker.io/v1/images/0baf5c828bac0fb6284fd43bcb3be1626eb399491aa7801bb4618739cc3923ce/ancestry: dial tcp: lookup registry-1.docker.io on 72.3.128.241:53: no such host
 ```
 
-Just run the following playbook to clean up and rerun the previous playbook again:
+Just run the following playbook to clean up and rerun the previous playbook again.
 
 ```
 export ANSIBLE_FORCE_COLOR=true
@@ -193,3 +193,19 @@ Fork the following repositories:
 ### Update deployments repository
 
 Update public key in deploy.yml to point to your sso public key instead of jenkins public key if you're behind a VPN.  You will also want to add your sso public key to Github
+
+## Clean Up 
+
+When you want to delete the created servers and load balancers after the workshop, you can remove them manually through the Cloud Control Panel or by running the following command:
+```
+export ANSIBLE_FORCE_COLOR=true
+export ANSIBLE_HOST_KEY_CHECKING=false
+export ANSIBLE_SSH_ARGS='\
+-o UserKnownHostsFile=/dev/null \
+-o ControlMaster=auto \
+-o ControlPersist=60s \
+-o PubkeyAuthentication=yes'
+export RAX_CREDS_FILE=ansible/.raxpub
+
+ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
+```
