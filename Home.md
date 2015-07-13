@@ -84,7 +84,7 @@ export ANSIBLE_SSH_ARGS='\
 -o PubkeyAuthentication=yes'
 export RAX_CREDS_FILE=ansible/.raxpub
 
-ansible-playbook ansible/cloudserver.yml --inventory ansible/inventory/cloudserver
+ansible-playbook ansible/cloudserver.yml --inventory ansible/inventory/cloudserver --vars "creds_path=/path/to/your/ansible/.raxpub"
 ```
 
 Your output should be something like this:
