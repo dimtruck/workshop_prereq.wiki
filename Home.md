@@ -84,7 +84,7 @@ export ANSIBLE_SSH_ARGS='\
 -o PubkeyAuthentication=yes'
 export RAX_CREDS_FILE=ansible/.raxpub
 
-ansible-playbook ansible/cloudserver.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
+ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub" && ansible-playbook ansible/cloudserver.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
 ```
 
 Your output should be something like this:
@@ -154,7 +154,7 @@ export ANSIBLE_SSH_ARGS='\
 -o PubkeyAuthentication=yes'
 export RAX_CREDS_FILE=ansible/.raxpub
 
-ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver
+ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
 ```
 ### Vagrant (if you would like to run locally -- not recommended)
 
