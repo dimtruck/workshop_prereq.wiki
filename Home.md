@@ -190,6 +190,12 @@ Fork the following repositories:
 1. Add your ssh public key to your forked repository. This is under Settings -> Deploy Keys on the right side of your repository.
 2. Add your <JENKINS IP>/ghprbhook/ to Webhooks with set individual events to Pull Requests and Issue Comments 
 
+### Update Jenkins github pull request builder in Jenkins
+
+Navigate to Manage Jenkins -> Configure System
+
+Under "GitHub Pull Request Builder" click on "Advanced" button and enter your jenkins IP address in "Published Jenkins URL" text input.
+
 ### Update deployments repository
 
 Update public key in deploy.yml to point to your sso public key instead of jenkins public key if you're behind a VPN.  You will also want to add your sso public key to Github
