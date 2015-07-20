@@ -10,17 +10,7 @@ For this workshop you will need:
 
 ## Installation
 
-### Mac
-
-1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
-
-### Windows
-
 **Quick note**: you may not have administrator access to install these tools.  If you aren't able to, you will have to spin up a cloud virtual machine (can be a Windows vm) and install everything there:
-
-1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
-
-### Linux
 
 1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
 
