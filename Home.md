@@ -14,34 +14,19 @@ For this workshop you will need:
 
 1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
 
-(If you want to use Vagrant instead of Cloud Servers)
-
-2. Install Virtualbox (http://download.virtualbox.org/virtualbox/4.3.22/VirtualBox-4.3.22-98236-OSX.dmg)
-3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2.dmg)
-
 ### Windows
 
 **Quick note**: you may not have administrator access to install these tools.  If you aren't able to, you will have to spin up a cloud virtual machine (can be a Windows vm) and install everything there:
 
 1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
 
-(If you want to use Vagrant instead of Cloud Servers)
-
-2. Install Virtualbox (http://download.virtualbox.org/virtualbox/4.3.22/VirtualBox-4.3.22-98236-Win.exe)
-3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2.msi)
-
 ### Linux
 
 1. Install VirtualEnv (https://virtualenv.pypa.io/en/latest/installation.html)
 
-(If you want to use Vagrant instead of Cloud Servers)
-
-2. Install Virtualbox (https://www.virtualbox.org/wiki/Linux_Downloads)
-3. Install Vagrant (https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb or https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.rpm)
-
 ### Ansible
 
-We are able to spin up a CI/CD environment in both Vagrant (locally) or a Rackspace VM.  It's up to you which path you want to choose, but we prefer to go VM route.  To install ansible:
+We will use Ansible to both spin up our CI/CD environment as well as spin up our target infrastructure.  To install ansible:
 
 1.  Set up your virtual environment
 ```
@@ -156,30 +141,24 @@ export RAX_CREDS_FILE=ansible/.raxpub
 
 ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
 ```
-#### Vagrant (Alternative to Rackspace VM -- not recommended)
-
-If you would rather run this workshop locally instead of using Rackspace Cloud, you can use vagrant to spin up the required services. However, this is not recommended.
-
-1. Spin up vagrant
-```
-vagrant up
-```
 
 ## Gerrit and Jenkins Setup
 ### Repositories
 
 Fork the following repositories:
 
-* https://github.com/dimtruck/workshop_demo
+* https://github.com/Rax-io-CI-CD/workshop_demo
 * https://github.com/dimtruck/workshop_deployment
 * https://github.com/dimtruck/workshop_build
 
 ### Set up Gerrit with your public key
 
-1. Navigate to http://YOUR_GERRIT_IP and create a new user
-2. Register your email address, a unique user name, and copy your public ssh key you generated earlier.
+1. Navigate to http://23.253.229.56/ and create a new user
+2. Click on Register 
+3. In OpenID input field, type in `https://login.launchpad.net` (alternatively, you can also use your Yahoo login).
+4. Go through the steps to tie your launchpad id (or yahoo! id) with gerrit.
+5. Register your user name and copy your public ssh key you generated earlier.
 ![](https://github.com/Rax-io-CI-CD/raxio_prereqs/blob/master/images/gerrit_image.png)
-3. Register your project with workshop_demo project
 
 ### Install git-review
 
@@ -196,7 +175,10 @@ Navigate to Manage Jenkins -> Configure System
 
 Under "GitHub Pull Request Builder" click on "Advanced" button and enter your jenkins IP address in "Published Jenkins URL" text input.
 
-### Update deployments repository
+### Update Jenkins gerrit plugin
+
+Navigate to Manage Jenkins -> Gerrit Trigger
+
 
 Update public key in deploy.yml to point to your sso public key instead of jenkins public key if you're behind a VPN.  You will also want to add your sso public key to Github
 
