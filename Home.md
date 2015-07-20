@@ -40,14 +40,26 @@ api_key = 01234567890abcdef
 
 4. Update ansible/group_vars/all file creds_path key to `.raxpub` file's path.
 
-
-### Install Jenkins environment
+### Set up ssh key
 
 1. Create ssh key pair for this workshop (please don't forget to remove it after done or secure your workshop environment!)
 
 `cd ansible && ssh-keygen -t rsa -N "" -f workshop.key && cd ..`
 
-2. Spin up the environment. Note that you'll need to edit creds_path in the following command.
+
+### Set up Gerrit with your public key
+
+1. Navigate to http://23.253.229.56/ and create a new user
+2. Click on Register 
+3. In OpenID input field, type in `https://login.launchpad.net` (alternatively, you can also use your Yahoo login).
+4. Go through the steps to tie your launchpad id (or yahoo! id) with gerrit.
+5. Register your user name and copy your public ssh key you generated earlier.
+![](https://github.com/Rax-io-CI-CD/raxio_prereqs/blob/master/images/gerrit_image.png)
+
+
+### Install Jenkins environment
+
+1. Spin up the environment. Note that you'll need to edit creds_path in the following command.  Also, you will need to put in your github user for github_user variable
 
 ```
 export ANSIBLE_FORCE_COLOR=true
@@ -145,15 +157,6 @@ Fork the following repositories:
 * https://github.com/Rax-io-CI-CD/workshop_demo
 * https://github.com/dimtruck/workshop_deployment
 * https://github.com/dimtruck/workshop_build
-
-### Set up Gerrit with your public key
-
-1. Navigate to http://23.253.229.56/ and create a new user
-2. Click on Register 
-3. In OpenID input field, type in `https://login.launchpad.net` (alternatively, you can also use your Yahoo login).
-4. Go through the steps to tie your launchpad id (or yahoo! id) with gerrit.
-5. Register your user name and copy your public ssh key you generated earlier.
-![](https://github.com/Rax-io-CI-CD/raxio_prereqs/blob/master/images/gerrit_image.png)
 
 ### Install git-review
 
