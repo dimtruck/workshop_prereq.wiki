@@ -59,7 +59,7 @@ api_key = 01234567890abcdef
 
 ### Install Jenkins environment
 
-1. Spin up the environment. Note that you'll need to edit creds_path in the following command.  Also, you will need to put in your github user for github_user variable
+1. Spin up the environment. Note that you'll need to edit creds_path in the following command.  Also, you will need to put in your github user for github_user variable and put in your gerrit user name for gerrit_user variable.
 
 ```
 export ANSIBLE_FORCE_COLOR=true
@@ -76,7 +76,7 @@ ansible-playbook ansible/cleanup_cloud.yml \
 --extra-vars "creds_path=/path/to/your/ansible/.raxpub" \
  && ansible-playbook ansible/cloudserver.yml \
 --inventory ansible/inventory/cloudserver \
---extra-vars "creds_path=/path/to/your/ansible/.raxpub github_user=<YOUR GITHUB USER>"
+--extra-vars "creds_path=/path/to/your/ansible/.raxpub github_user=<YOUR GITHUB USER> gerrit_user=<YOUR GERRIT USER>"
 ```
 
 Your output should be something like this:
