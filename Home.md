@@ -59,7 +59,12 @@ export ANSIBLE_SSH_ARGS='\
 -o PubkeyAuthentication=yes'
 export RAX_CREDS_FILE=ansible/.raxpub
 
-ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub" && ansible-playbook ansible/cloudserver.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
+ansible-playbook ansible/cleanup_cloud.yml \
+--inventory ansible/inventory/cloudserver \
+--extra-vars "creds_path=/path/to/your/ansible/.raxpub" \
+ && ansible-playbook ansible/cloudserver.yml \
+--inventory ansible/inventory/cloudserver \
+--extra-vars "creds_path=/path/to/your/ansible/.raxpub github_user=<YOUR GITHUB USER>"
 ```
 
 Your output should be something like this:
