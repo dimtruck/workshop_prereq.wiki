@@ -56,6 +56,14 @@ api_key = 01234567890abcdef
 5. Register your user name and copy your public ssh key you generated earlier.
 ![](https://github.com/Rax-io-CI-CD/raxio_prereqs/blob/master/images/gerrit_image.png)
 
+### Repositories
+
+Fork the following repositories:
+
+* https://github.com/Rax-io-CI-CD/workshop_demo
+* https://github.com/dimtruck/workshop_deployment
+* https://github.com/dimtruck/workshop_build
+* https://github.com/dimtruck/workshop_autocreator
 
 ### Install Jenkins environment
 
@@ -150,15 +158,6 @@ ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudse
 ```
 
 ## Gerrit and Jenkins Setup
-### Repositories
-
-Fork the following repositories:
-
-* https://github.com/Rax-io-CI-CD/workshop_demo
-* https://github.com/dimtruck/workshop_deployment
-* https://github.com/dimtruck/workshop_build
-* https://github.com/dimtruck/workshop_autocreator
-
 ### Install git-review
 
 1. Navigate to http://docs.openstack.org/infra/manual/developers.html#installing-git-review
