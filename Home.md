@@ -177,6 +177,14 @@ Under "GitHub Pull Request Builder" click on "Advanced" button and enter your je
 
 Sometimes Gerrit Trigger just doesn't get set up properly.  You can check if everything's ok by navigating to Manage Jenkins -> Gerrit Trigger and validating that you see a green ball next to Openstack.  If you see a red ball, you'll need to restart Jenkins.  To do that, simply log into the Jenkins server and as root run `service jenkins restart`.  Once Jenkins is up, navigate back to Gerrit Trigger configuration again and validate that the ball is now green.
 
+## Deployment
+
+To successfully deploy a new release, you'll need to export your GITHUB_TOKEN in deployment job (staging_release_deployer).  **Note that this is going to be in clear text!  You should secure your environment by removing anonymous access**.
+
+```
+export GITHUB_TOKEN=my_token
+```
+
 ## Clean Up 
 
 When you want to delete the created servers and load balancers after the workshop, you can remove them manually through the Cloud Control Panel or by running the following command:
