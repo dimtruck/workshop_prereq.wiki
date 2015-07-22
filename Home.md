@@ -157,6 +157,7 @@ Fork the following repositories:
 * https://github.com/Rax-io-CI-CD/workshop_demo
 * https://github.com/dimtruck/workshop_deployment
 * https://github.com/dimtruck/workshop_build
+* https://github.com/dimtruck/workshop_autocreator
 
 ### Install git-review
 
