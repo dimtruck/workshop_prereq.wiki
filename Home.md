@@ -65,6 +65,8 @@ Fork the following repositories:
 * https://github.com/dimtruck/workshop_build
 * https://github.com/dimtruck/workshop_autocreator
 
+![](https://github.com/dimtruck/workshop_prereqs/blob/master/images/fork_image.png)
+
 ### Install Jenkins environment
 
 1. Spin up the environment. Note that you'll need to edit creds_path in the following command.  Also, you will need to put in your github user for github_user variable, put in your gerrit user name for gerrit_user variable, and put in your gerrit email address for gerrit_email variable.
