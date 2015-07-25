@@ -65,7 +65,7 @@ Fork the following repositories:
 * https://github.com/dimtruck/workshop_build
 * https://github.com/dimtruck/workshop_autocreator
 
-![](https://github.com/dimtruck/workshop_prereqs/blob/master/images/fork_image.png)
+![](https://github.com/dimtruck/workshop_prereq/blob/master/images/fork_image.png)
 
 ### Install Jenkins environment
 
