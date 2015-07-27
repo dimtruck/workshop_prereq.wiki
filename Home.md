@@ -150,21 +150,8 @@ If you get the following error, it means that docker registry cannot be reached.
 Error pulling image (latest) from larrycai/gerrit, Get https://registry-1.docker.io/v1/images/0baf5c828bac0fb6284fd43bcb3be1626eb399491aa7801bb4618739cc3923ce/ancestry: dial tcp: lookup registry-1.docker.io on 72.3.128.241:53: no such host
 ```
 
-Just run the following playbook to clean up and rerun the previous playbook again.
+Just rerun the ansible-playbook command again.
 
-```
-export RAX_CREDS_FILE=/path/to/your/ansible/.raxpub
-
-export ANSIBLE_FORCE_COLOR=true
-export ANSIBLE_HOST_KEY_CHECKING=false
-export ANSIBLE_SSH_ARGS='\
--o UserKnownHostsFile=/dev/null \
--o ControlMaster=auto \
--o ControlPersist=60s \
--o PubkeyAuthentication=yes'
-
-ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=$RAX_CREDS_FILE"
-```
 
 ## Gerrit and Jenkins Setup
 ### Install git-review
@@ -199,6 +186,8 @@ export GITHUB_TOKEN=my_token
 
 When you want to delete the created servers and load balancers after the workshop, you can remove them manually through the Cloud Control Panel or by running the following command:
 ```
+export RAX_CREDS_FILE=/path/to/your/ansible/.raxpub
+
 export ANSIBLE_FORCE_COLOR=true
 export ANSIBLE_HOST_KEY_CHECKING=false
 export ANSIBLE_SSH_ARGS='\
@@ -206,7 +195,6 @@ export ANSIBLE_SSH_ARGS='\
 -o ControlMaster=auto \
 -o ControlPersist=60s \
 -o PubkeyAuthentication=yes'
-export RAX_CREDS_FILE=ansible/.raxpub
 
 ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
 ```
