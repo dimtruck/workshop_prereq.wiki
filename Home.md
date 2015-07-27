@@ -72,6 +72,12 @@ Fork the following repositories:
 1. Spin up the environment. Note that you'll need to edit creds_path in the following command.  Also, you will need to put in your github user for github_user variable, put in your gerrit user name for gerrit_user variable, and put in your gerrit email address for gerrit_email variable.
 
 ```
+export RAX_CREDS_FILE=/path/to/your/ansible/.raxpub
+export GITHUB_USERNAME=<YOUR GITHUB USER>
+export GERRIT_USERNAME=<YOUR GERRIT USER>
+export GERRIT_EMAIL=<YOUR GERRIT EMAIL>
+
+
 export ANSIBLE_FORCE_COLOR=true
 export ANSIBLE_HOST_KEY_CHECKING=false
 export ANSIBLE_SSH_ARGS='\
@@ -79,14 +85,14 @@ export ANSIBLE_SSH_ARGS='\
 -o ControlMaster=auto \
 -o ControlPersist=60s \
 -o PubkeyAuthentication=yes'
-export RAX_CREDS_FILE=ansible/.raxpub
+
 
 ansible-playbook ansible/cleanup_cloud.yml \
 --inventory ansible/inventory/cloudserver \
 --extra-vars "creds_path=/path/to/your/ansible/.raxpub" \
  && ansible-playbook ansible/cloudserver.yml \
 --inventory ansible/inventory/cloudserver \
---extra-vars "creds_path=/path/to/your/ansible/.raxpub github_user=<YOUR GITHUB USER> gerrit_user=<YOUR GERRIT USER> gerrit_email=<YOUR GERRIT EMAIL>"
+--extra-vars "creds_path=$RAX_CREDS_FILE github_user=$GITHUB_USERNAME gerrit_user=$GERRIT_USERNAME gerrit_email=$GERRIT_EMAIL"
 ```
 
 Your output should be something like this:
@@ -147,6 +153,8 @@ Error pulling image (latest) from larrycai/gerrit, Get https://registry-1.docker
 Just run the following playbook to clean up and rerun the previous playbook again.
 
 ```
+export RAX_CREDS_FILE=/path/to/your/ansible/.raxpub
+
 export ANSIBLE_FORCE_COLOR=true
 export ANSIBLE_HOST_KEY_CHECKING=false
 export ANSIBLE_SSH_ARGS='\
@@ -154,9 +162,8 @@ export ANSIBLE_SSH_ARGS='\
 -o ControlMaster=auto \
 -o ControlPersist=60s \
 -o PubkeyAuthentication=yes'
-export RAX_CREDS_FILE=ansible/.raxpub
 
-ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=/path/to/your/ansible/.raxpub"
+ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudserver --extra-vars "creds_path=$RAX_CREDS_FILE"
 ```
 
 ## Gerrit and Jenkins Setup
