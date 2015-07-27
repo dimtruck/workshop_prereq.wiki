@@ -167,7 +167,7 @@ ansible-playbook ansible/cleanup_cloud.yml --inventory ansible/inventory/cloudse
 ### Update "OpenStack" deploy key
 
 1. Add your ssh public key to your workshop-demo forked repository. This is under Settings -> Deploy Keys on the right side of your repository.
-2. Add your <JENKINS IP>/ghprbhook/ to Webhooks with set individual events to Pull Requests and Issue Comments 
+2. Add your JENKINS IP/ghprbhook/ to Webhooks with set individual events to Pull Requests and Issue Comments 
 
 ### Update Jenkins github pull request builder in Jenkins
 
